@@ -102,7 +102,7 @@ fun exportPdf(context: Context, uri: Uri, items: List<ItemEntity>): Boolean = tr
     }
 
     var pageNo = 1
-    var page = doc.startPage(PdfDocument.PageInfo.create(PDF_PAGE_W.toInt(), PDF_PAGE_H.toInt(), pageNo))
+    var page = doc.startPage(PdfDocument.PageInfo.Builder(PDF_PAGE_W.toInt(), PDF_PAGE_H.toInt(), pageNo).create())
     var canvas = page.canvas
     var y = 0f
 
@@ -126,7 +126,7 @@ fun exportPdf(context: Context, uri: Uri, items: List<ItemEntity>): Boolean = tr
         if (y + PDF_ROW_H > PDF_PAGE_H - 30f) {
             doc.finishPage(page)
             pageNo++
-            page = doc.startPage(PdfDocument.PageInfo.create(PDF_PAGE_W.toInt(), PDF_PAGE_H.toInt(), pageNo))
+            page = doc.startPage(PdfDocument.PageInfo.Builder(PDF_PAGE_W.toInt(), PDF_PAGE_H.toInt(), pageNo).create())
             canvas = page.canvas
             drawChrome(false)
         }
@@ -151,7 +151,7 @@ fun exportPdf(context: Context, uri: Uri, items: List<ItemEntity>): Boolean = tr
         if (y + PDF_ROW_H > PDF_PAGE_H - 30f) {
             doc.finishPage(page)
             pageNo++
-            page = doc.startPage(PdfDocument.PageInfo.create(PDF_PAGE_W.toInt(), PDF_PAGE_H.toInt(), pageNo))
+            page = doc.startPage(PdfDocument.PageInfo.Builder(PDF_PAGE_W.toInt(), PDF_PAGE_H.toInt(), pageNo).create())
             canvas = page.canvas
             drawChrome(false)
         }
