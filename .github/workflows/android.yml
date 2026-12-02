@@ -39,15 +39,17 @@ jobs:
             msg=$(tail -c 3500 build.log | tr -d '\r' | tr '\n' '|' | sed 's/%/%25/g')
             echo "::error title=Gradle failed::${msg}"
             # سجل كامل ك Issue لأقرأه عبر API
-            body=$(tail -c 60000 build.log | sed 's/`/./g')
+            {
+              echo "Workflow: ${RUN_URL}"
+              echo
+              echo '```'
+              tail -c 60000 build.log
+              echo '```'
+            } > issue-body.md
             gh issue create \
               --repo "$GITHUB_REPOSITORY" \
-              --title "CI build log — run ${GITHUB_RUN_ID}" \
-              --body "Workflow: ${RUN_URL}
-
-\`\`\`
-${body}
-\`\`\`" || true
+              --title "CI build log - run ${GITHUB_RUN_ID}" \
+              --body-file issue-body.md || true
           fi
           exit $status
 
