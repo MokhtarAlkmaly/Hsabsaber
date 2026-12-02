@@ -104,7 +104,7 @@ fun CompareScreen(vm: MainViewModel, modifier: Modifier = Modifier, onPicked: ()
             modifier = Modifier.fillMaxWidth()
         ) {
             Column(Modifier.padding(16.dp)) {
-                Text("⚖️ المقارنة واختيار الأفضل", fontWeight = FontWeight.Bold, fontSize = 16.sp, color = Color(0xFF1E3A5F))
+                Text("⚖️ المقارنة واختيار الأفضل", fontWeight = FontWeight.Bold, fontSize = 16.sp, color = Color(0xFF16324F))
                 Text(
                     "أضف خيارات متعددة وسيحدد التطبيق الأفضل حسب المعيار، ثم احفظ الفائز بزر ✔",
                     fontSize = 12.sp, color = Color(0xFF666666)
@@ -156,7 +156,7 @@ fun CompareScreen(vm: MainViewModel, modifier: Modifier = Modifier, onPicked: ()
                     CRITERIA.forEach { (k, label) ->
                         TextButton(onClick = { criteria = k }) {
                             Text(label, fontSize = 11.sp,
-                                color = if (criteria == k) Color.White else Color(0xFF1E3A5F),
+                                color = if (criteria == k) Color.White else Color(0xFF16324F),
                                 modifier = if (criteria == k) Modifier.background(Color(0xFF2B7DE9), RoundedCornerShape(8.dp)).padding(horizontal = 6.dp) else Modifier)
                         }
                     }
@@ -175,7 +175,7 @@ fun CompareScreen(vm: MainViewModel, modifier: Modifier = Modifier, onPicked: ()
                     colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF1A8F3C)),
                     modifier = Modifier.fillMaxWidth()
                 ) { Text("➕ إضافة خيار") }
-                msg?.let { Text(it, fontSize = 13.sp, color = Color(0xFF1E3A5F)) }
+                msg?.let { Text(it, fontSize = 13.sp, color = Color(0xFF16324F)) }
             }
         }
 
@@ -190,7 +190,7 @@ fun CompareScreen(vm: MainViewModel, modifier: Modifier = Modifier, onPicked: ()
             Card(shape = RoundedCornerShape(12.dp), colors = CardDefaults.cardColors(containerColor = Color.White)) {
                 Column(Modifier.horizontalScroll(rememberScrollState())) {
                     // رأس الجدول
-                    Row(Modifier.background(Color(0xFF1E3A5F)).padding(vertical = 6.dp)) {
+                    Row(Modifier.background(Color(0xFF16324F)).padding(vertical = 6.dp)) {
                         th("الخيار", 90); th("شراء الوحدة", 80); th("ربح الوحدة", 80)
                         th("بيع الوحدة", 80); th("إجمالي الربح", 85); th("نسبة %", 60); th("عائد %", 60); th("إجراء", 80)
                     }
