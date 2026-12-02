@@ -24,7 +24,16 @@ jobs:
 
       - name: Build Release APK
         working-directory: android
-        run: ./gradlew assembleRelease --stacktrace
+        run: |
+          status=0
+          ./gradlew assembleRelease --stacktrace 2>&1 | tee build.log || status=${PIPESTATUS[0]}
+          if [ "$status" -ne 0 ]; then
+            grep -E "^e: |error:|What went wrong|Could not |Unresolved reference|Caused by:" build.log | head -60 | while IFS= read -r line; do
+              echo "::error::${line}"
+            done
+            tail -40 build.log
+          fi
+          exit $status
 
       - name: Rename APK
         run: cp android/app/build/outputs/apk/release/app-release.apk hsabsaber-v${{ github.run_number }}.apk
