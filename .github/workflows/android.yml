@@ -32,8 +32,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
-          status=0
-          ./gradlew assembleRelease --stacktrace 2>&1 | tee build.log || status=${PIPESTATUS[0]}
+          set +e
+          ./gradlew assembleRelease --stacktrace 2>&1 | tee build.log
+          status=${PIPESTATUS[0]}
+          set -e
           if [ "$status" -ne 0 ]; then
             # annotation فوري (المtail فقط)
             msg=$(tail -c 3500 build.log | tr -d '\r' | tr '\n' '|' | sed 's/%/%25/g')
@@ -55,8 +57,10 @@ jobs:
 
       - name: Rename APK
         run: |
-          find android/app/build/outputs/apk -name "*.apk" -print
-          apk=$(find android/app/build/outputs/apk/release -name "*.apk" | head -1)
+          set +e
+          find android/app/build/outputs -type f -print
+          apk=$(find android/app/build/outputs/apk -name "*.apk" 2>/dev/null | head -1)
+          set -e
           if [ -z "$apk" ]; then echo "::error::No release APK found"; exit 1; fi
           cp "$apk" hsabsaber-v${{ github.run_number }}.apk
 
