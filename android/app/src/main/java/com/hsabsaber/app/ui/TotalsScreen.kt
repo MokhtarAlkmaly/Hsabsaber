@@ -131,7 +131,8 @@ fun TotalsScreen(vm: MainViewModel, modifier: Modifier = Modifier) {
                                         if (profit < 0) Brush.verticalGradient(listOf(Color(0xFFC62828), Color(0xFFEF9A9A)))
                                         else Brush.verticalGradient(listOf(Color(0xFF1A8F3C), Color(0xFF7CD992))),
                                         RoundedCornerShape(topStart = 6.dp, topEnd = 6.dp)
-                                    )
+                                    ),
+                                content = {}
                             )
                             Text(label, fontSize = 9.sp, color = Color(0xFF555555), modifier = Modifier.padding(top = 3.dp))
                         }
