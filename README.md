@@ -72,3 +72,17 @@ python3 -m http.server 8080
 
 أي خادم ملفات ثابت آخر يكفي — لا حاجة لخطوة بناء. البيانات تُحفظ محلياً في `localStorage`.
 
+---
+
+## النشر على Vercel
+
+النسخة الويب (PWA) ملفات ثابتة تماماً — لا تحتاج خطوة بناء:
+
+1. افتح [vercel.com](https://vercel.com) → **Add New → Project**
+2. استورد مستودع `MokhtarAlkmaly/Hsabsaber` (سيُكتشف الإطار تلقائياً كـ *Other*)
+3. اضغط **Deploy** — ينتهي برابط مثل `hsabsaber.vercel.app`
+
+إعدادات النشر مضمّنة في `vercel.json` (مخرجات من جذر المستودع + ترويسات مناسبة لـPWA حتى يتحدّث `sw.js` فوراً). بعد أول نشر، كل دفع إلى `main` يُنشر تلقائياً.
+
+> نسخة أندرويد تُبنى على GitHub Actions وتُحمَّل من تبويب Artifacts في صفحة Actions (ملف `hsabsaber-apk`).
+
