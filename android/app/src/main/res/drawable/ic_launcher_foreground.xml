@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- أيقونة الآلة الحاسبة — نفس روح أيقونة الويب (مسارات بسيطة بدون أقواس) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- جسم الآلة -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M34,26 L74,26 L80,32 L80,80 L34,80 Z" />
+    <!-- الشاشة -->
+    <path
+        android:fillColor="#2b7de9"
+        android:pathData="M38,32 L72,32 L72,46 L38,46 Z" />
+    <!-- أزرار -->
+    <path android:fillColor="#1e3a5f" android:pathData="M38,52 L46,52 L46,60 L38,60 Z" />
+    <path android:fillColor="#1e3a5f" android:pathData="M50,52 L58,52 L58,60 L50,60 Z" />
+    <path android:fillColor="#1a8f3c" android:pathData="M64,52 L72,52 L72,60 L64,60 Z" />
+    <path android:fillColor="#1e3a5f" android:pathData="M38,64 L46,64 L46,72 L38,72 Z" />
+    <path android:fillColor="#1e3a5f" android:pathData="M50,64 L58,64 L58,72 L50,72 Z" />
+    <path android:fillColor="#f9a825" android:pathData="M64,64 L72,64 L72,72 L64,72 Z" />
+</vector>
