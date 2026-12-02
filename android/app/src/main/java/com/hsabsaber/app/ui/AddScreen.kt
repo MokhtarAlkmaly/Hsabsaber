@@ -83,7 +83,7 @@ private fun NumField(label: String, value: String, onChange: (String) -> Unit, m
 }
 
 @Composable
-private fun ResultBox(label: String, value: String, color: Color = Color(0xFF1E3A5F), modifier: Modifier = Modifier) {
+private fun ResultBox(label: String, value: String, color: Color = Color(0xFF16324F), modifier: Modifier = Modifier) {
     Column(
         modifier = modifier
             .background(Color(0xFFEEF6FF), RoundedCornerShape(9.dp))
@@ -252,7 +252,7 @@ fun AddScreen(vm: MainViewModel, modifier: Modifier = Modifier, onSaved: () -> U
             }
             msg?.let {
                 Spacer(Modifier.height(8.dp))
-                Text(it, color = Color(0xFF1E3A5F), fontSize = 13.sp)
+                Text(it, color = Color(0xFF16324F), fontSize = 13.sp)
             }
         }
     }

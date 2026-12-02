@@ -38,7 +38,7 @@ private fun f2(n: Double) = String.format(Locale.US, "%.2f", n)
 fun TotalBox(title: String, value: String, modifier: Modifier = Modifier) {
     Column(
         modifier
-            .background(Brush.linearGradient(listOf(Color(0xFF1E3A5F), Color(0xFF2B7DE9))), RoundedCornerShape(12.dp))
+            .background(Brush.linearGradient(listOf(Color(0xFF16324F), Color(0xFF2B7DE9))), RoundedCornerShape(12.dp))
             .padding(14.dp)
             .fillMaxWidth(),
         horizontalAlignment = Alignment.CenterHorizontally
@@ -89,7 +89,7 @@ fun TotalsScreen(vm: MainViewModel, modifier: Modifier = Modifier) {
     ) {
         Card(shape = RoundedCornerShape(14.dp), colors = CardDefaults.cardColors(containerColor = Color.White)) {
             Column(Modifier.padding(16.dp)) {
-                Text("📊 إجمالي الأرباح", fontWeight = FontWeight.Bold, fontSize = 16.sp, color = Color(0xFF1E3A5F))
+                Text("📊 إجمالي الأرباح", fontWeight = FontWeight.Bold, fontSize = 16.sp, color = Color(0xFF16324F))
                 Spacer(Modifier.height(10.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     TotalBox("أرباح اليوم", f2(todayProfit), Modifier.weight(1f))
@@ -108,7 +108,7 @@ fun TotalsScreen(vm: MainViewModel, modifier: Modifier = Modifier) {
         // ===== رسم 7 أيام =====
         Card(shape = RoundedCornerShape(14.dp), colors = CardDefaults.cardColors(containerColor = Color.White)) {
             Column(Modifier.padding(16.dp)) {
-                Text("📈 أرباح آخر 7 أيام", fontWeight = FontWeight.Bold, fontSize = 16.sp, color = Color(0xFF1E3A5F))
+                Text("📈 أرباح آخر 7 أيام", fontWeight = FontWeight.Bold, fontSize = 16.sp, color = Color(0xFF16324F))
                 Spacer(Modifier.height(12.dp))
                 Row(
                     modifier = Modifier.fillMaxWidth().height(150.dp),
@@ -144,7 +144,7 @@ fun TotalsScreen(vm: MainViewModel, modifier: Modifier = Modifier) {
         // ===== أفضل 5 =====
         Card(shape = RoundedCornerShape(14.dp), colors = CardDefaults.cardColors(containerColor = Color.White)) {
             Column(Modifier.padding(16.dp)) {
-                Text("🏆 أفضل 5 أصناف ربحاً", fontWeight = FontWeight.Bold, fontSize = 16.sp, color = Color(0xFF1E3A5F))
+                Text("🏆 أفضل 5 أصناف ربحاً", fontWeight = FontWeight.Bold, fontSize = 16.sp, color = Color(0xFF16324F))
                 Spacer(Modifier.height(8.dp))
                 if (top5.isEmpty()) {
                     Text("لا توجد بيانات بعد", color = Color(0xFF888888), textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())

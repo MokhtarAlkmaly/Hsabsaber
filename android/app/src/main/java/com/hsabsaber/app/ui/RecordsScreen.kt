@@ -78,7 +78,7 @@ fun RecordsScreen(vm: MainViewModel, modifier: Modifier = Modifier, onEdit: () -
     ) {
         Card(shape = RoundedCornerShape(14.dp), colors = CardDefaults.cardColors(containerColor = Color.White)) {
             Column(Modifier.padding(16.dp)) {
-                Text("🗂️ سجل الأصناف حسب التاريخ", fontWeight = FontWeight.Bold, fontSize = 16.sp, color = Color(0xFF1E3A5F))
+                Text("🗂️ سجل الأصناف حسب التاريخ", fontWeight = FontWeight.Bold, fontSize = 16.sp, color = Color(0xFF16324F))
                 Spacer(Modifier.height(10.dp))
 
                 // الفلاتر
@@ -122,7 +122,7 @@ fun RecordsScreen(vm: MainViewModel, modifier: Modifier = Modifier, onEdit: () -
                         modifier = Modifier.weight(1f)
                     ) { Text("🗑️ حذف الكل", fontSize = 12.sp) }
                 }
-                msg?.let { Text(it, fontSize = 13.sp, color = Color(0xFF1E3A5F)) }
+                msg?.let { Text(it, fontSize = 13.sp, color = Color(0xFF16324F)) }
             }
         }
 
@@ -144,10 +144,10 @@ fun RecordsScreen(vm: MainViewModel, modifier: Modifier = Modifier, onEdit: () -
                     Text(
                         "📅 $date — المبيعات: ${f2(daySales)} — الربح: ${f2(dayProfit)}",
                         modifier = Modifier.fillMaxWidth().background(Color(0xFFF0F5FA)).padding(8.dp),
-                        fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Color(0xFF1E3A5F)
+                        fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Color(0xFF16324F)
                     )
                     Column(Modifier.horizontalScroll(rememberScrollState())) {
-                        Row(Modifier.background(Color(0xFF1E3A5F)).padding(vertical = 5.dp)) {
+                        Row(Modifier.background(Color(0xFF16324F)).padding(vertical = 5.dp)) {
                             th2("#", 34); th2("الصنف", 90); th2("الشراء", 75); th2("الوحدات", 60)
                             th2("شراء الوحدة", 85); th2("بيع الوحدة", 85); th2("الربح", 80); th2("إجراء", 75)
                         }
