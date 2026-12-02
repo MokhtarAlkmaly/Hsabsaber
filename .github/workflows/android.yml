@@ -54,7 +54,11 @@ jobs:
           exit $status
 
       - name: Rename APK
-        run: cp android/app/build/outputs/apk/release/app-release.apk hsabsaber-v${{ github.run_number }}.apk
+        run: |
+          find android/app/build/outputs/apk -name "*.apk" -print
+          apk=$(find android/app/build/outputs/apk/release -name "*.apk" | head -1)
+          if [ -z "$apk" ]; then echo "::error::No release APK found"; exit 1; fi
+          cp "$apk" hsabsaber-v${{ github.run_number }}.apk
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
