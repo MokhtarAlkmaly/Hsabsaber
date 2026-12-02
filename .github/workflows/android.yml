@@ -1,0 +1,72 @@
+name: Android APK
+
+on:
+  push:
+    branches: [main, 'arena/**']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v3
+
+      - name: Build Release APK
+        working-directory: android
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set +e
+          ./gradlew assembleRelease --stacktrace 2>&1 | tee build.log
+          status=${PIPESTATUS[0]}
+          set -e
+          if [ "$status" -ne 0 ]; then
+            # annotation فوري (المtail فقط)
+            msg=$(tail -c 3500 build.log | tr -d '\r' | tr '\n' '|' | sed 's/%/%25/g')
+            echo "::error title=Gradle failed::${msg}"
+            # سجل كامل ك Issue لأقرأه عبر API
+            {
+              echo "Workflow: ${RUN_URL}"
+              echo
+              echo '```'
+              tail -c 60000 build.log
+              echo '```'
+            } > issue-body.md
+            gh issue create \
+              --repo "$GITHUB_REPOSITORY" \
+              --title "CI build log - run ${GITHUB_RUN_ID}" \
+              --body-file issue-body.md || true
+          fi
+          exit $status
+
+      - name: Rename APK
+        run: |
+          set +e
+          find android/app/build/outputs -type f -print
+          apk=$(find android/app/build/outputs/apk -name "*.apk" 2>/dev/null | head -1)
+          set -e
+          if [ -z "$apk" ]; then echo "::error::No release APK found"; exit 1; fi
+          cp "$apk" hsabsaber-v${{ github.run_number }}.apk
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: hsabsaber-apk
+          path: hsabsaber-v*.apk
+          if-no-files-found: error
