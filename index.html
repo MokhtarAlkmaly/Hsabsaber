@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+<title>حاسب صابر</title>
+
+<meta name="description" content="حساب تكلفة الوحدة والأرباح ومقارنة الخيارات وحفظ السجلات">
+
+<meta name="theme-color" content="#1e3a5f">
+
+<meta name="mobile-web-app-capable" content="yes">
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+
+<meta name="apple-mobile-web-app-title" content="حاسب صابر">
+
+<link rel="manifest" href="manifest.json">
+
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+
+<link rel="apple-touch-icon" href="icon.svg">
+
+<style>
+
+*{box-sizing:border-box;font-family:Tahoma,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+
+body{background:#f0f4f8;margin:0;padding:0 0 84px;color:#222}
+
+header{background:linear-gradient(135deg,#1e3a5f,#2b7de9);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:8px;position:sticky;top:0;z-index:50;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+
+header h1{font-size:17px;margin:0;flex:1}
+
+.badge-net{font-size:11px;background:rgba(255,255,255,.18);padding:4px 9px;border-radius:12px}
+
+body.offline .badge-net{background:#c62828}
+
+#installBtn{display:none;background:#f9a825;border:none;color:#222;font-weight:bold;padding:8px 14px;border-radius:10px;font-size:13px}
+
+main{max-width:760px;margin:0 auto;padding:14px}
+
+.card{background:#fff;border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+
+.card h2{margin:0 0 12px;color:#1e3a5f;font-size:16px;border-bottom:2px solid #e3eaf2;padding-bottom:8px}
+
+.sec-buy{border-top:5px solid #2b7de9}
+
+.sec-sell{border-top:5px solid #1a8f3c}
+
+.sec-sell h2{color:#1a8f3c}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+
+label{display:block;font-size:13px;margin-bottom:4px;color:#555}
+
+input,select{width:100%;padding:10px;border:1px solid #ccc;border-radius:9px;font-size:15px;background:#fff}
+
+input:focus,select:focus{outline:none;border-color:#2b7de9}
+
+input[readonly]{background:#eef3f8;color:#1e3a5f;font-weight:bold;border:1px dashed #9db4cc;cursor:not-allowed}
+
+input.ro-green[readonly]{background:#e8f5e9;color:#1a8f3c;border-color:#8fcf9c}
+
+/* زر التبديل نسبة / مبلغ */
+
+.seg{display:flex;border:1px solid #1a8f3c;border-radius:9px;overflow:hidden}
+
+.seg label{flex:1;margin:0;cursor:pointer}
+
+.seg input{display:none}
+
+.seg span{display:block;text-align:center;padding:10px 4px;color:#1a8f3c;font-weight:bold;font-size:14px}
+
+.seg input:checked+span{background:#1a8f3c;color:#fff}
+
+.sfx-wrap{position:relative}
+
+.sfx-wrap input{padding-left:52px}
+
+.sfx{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:#1a8f3c;font-weight:bold;font-size:13px}
+
+.formula{background:#f7fafd;border-radius:9px;padding:8px 12px;margin-top:10px;font-size:13px;color:#555;text-align:center}
+
+.formula b{color:#1e3a5f}
+
+.result{background:#eef6ff;border-radius:10px;padding:12px;margin-top:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+
+.result div{text-align:center;background:#fff;border-radius:9px;padding:8px}
+
+.result span{display:block;font-size:12px;color:#555;margin-bottom:3px}
+
+.result b{font-size:19px;color:#1e3a5f}
+
+.profit-pos{color:#1a8f3c!important}
+
+.profit-neg{color:#c62828!important}
+
+button{padding:10px 16px;border:none;border-radius:9px;cursor:pointer;font-size:14px}
+
+.btn-save{background:#2b7de9;color:#fff}
+
+.btn-add{background:#1a8f3c;color:#fff}
+
+.btn-del{background:#e53935;color:#fff;padding:6px 10px;font-size:12px}
+
+.btn-clear{background:#777;color:#fff}
+
+.btn-pick{background:#f9a825;color:#222;padding:6px 10px;font-size:12px;font-weight:bold}
+
+.btn-edit{background:#2b7de9;color:#fff;padding:6px 10px;font-size:12px}
+
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+
+.tbl-wrap{overflow-x:auto;margin-top:10px}
+
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:720px}
+
+th,td{padding:8px 6px;text-align:center;border-bottom:1px solid #e3eaf2;white-space:nowrap}
+
+th{background:#1e3a5f;color:#fff}
+
+td small{color:#888}
+
+.totals{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+
+.total-box{background:linear-gradient(135deg,#1e3a5f,#2b7de9);color:#fff;border-radius:12px;padding:14px;text-align:center}
+
+.total-box span{display:block;font-size:12px;opacity:.9}
+
+.total-box b{font-size:22px}
+
+.filter{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;align-items:end;margin-bottom:10px}
+
+.date-group{background:#f0f5fa;font-weight:bold;color:#1e3a5f}
+
+.empty{text-align:center;color:#888;padding:18px}
+
+.cmp-card{border:2px solid #f9a825}
+
+.best{background:#e8f5e9!important;font-weight:bold}
+
+.best-row{background:#fff8e1!important}
+
+.bdg{display:inline-block;background:#1a8f3c;color:#fff;border-radius:10px;padding:1px 7px;font-size:10px;margin-right:3px}
+
+.winner{background:linear-gradient(135deg,#f9a825,#f57f17);color:#222;border-radius:12px;padding:14px;margin-top:12px;text-align:center;font-size:14px}
+
+.winner b{font-size:20px;display:block;margin:4px 0}
+
+.winner small{display:block;opacity:.85;line-height:1.7}
+
+.chart{display:flex;align-items:flex-end;gap:6px;height:150px;padding:10px 4px 0}
+
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px}
+
+.bar{width:70%;background:linear-gradient(#1a8f3c,#7cd992);border-radius:6px 6px 0 0;min-height:2px}
+
+.bar.neg{background:linear-gradient(#c62828,#ef9a9a)}
+
+.bar-lbl,.bar-val{font-size:10px;color:#555}
+
+.top-item{display:flex;justify-content:space-between;padding:7px 10px;border-radius:8px;background:#f7fafd;margin-bottom:6px;font-size:13px}
+
+.hint{color:#666;font-size:12px;margin:0 0 10px;line-height:1.7}
+
+.backup{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+
+.backup label{display:inline-block;cursor:pointer;margin:0}
+
+nav{position:fixed;bottom:0;left:0;right:0;margin:0 auto;background:#fff;display:flex;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -2px 12px rgba(0,0,0,.12);z-index:60}
+
+.nav-btn{flex:1;background:none;border:none;font-size:11px;color:#7a8a99;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px}
+
+.nav-btn .ic{font-size:21px;line-height:1}
+
+.nav-btn.active{color:#2b7de9;font-weight:bold}
+
+.tab-page{display:none}
+
+.tab-page.active{display:block}
+
+@media (min-width:900px){
+
+  main{max-width:1040px}
+
+  .grid{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+
+  nav{max-width:1040px;border-radius:14px 14px 0 0}
+
+  .card{padding:20px}
+
+  .nav-btn{font-size:13px}
+
+}
+
+</style>
+
+</head>
+
+
+
+<body>
+
+
+
+<header>
+
+  <h1>📦 حاسب صابر</h1>
+
+  <span class="badge-net" id="netBadge">متصل</span>
+
+  <button id="installBtn">⬇️ تثبيت</button>
+
+</header>
+
+
+
+<main>
+
+
+
+<!-- ===== الإضافة ===== -->
+
+<section id="page-add" class="tab-page active">
+
+
+
+  <!-- قسم الشراء -->
+
+  <div class="card sec-buy">
+
+    <h2>🛒 قسم الشراء</h2>
+
+    <div class="grid">
+
+      <div><label>اسم الصنف</label><input id="name" type="text" placeholder="مثال: سكر"></div>
+
+      <div><label>التاريخ</label><input id="date" type="date"></div>
+
+      <div><label>سعر الشراء الإجمالي</label><input id="buy" type="number" inputmode="decimal" min="0" step="any" placeholder="0"></div>
+
+      <div><label>عدد الوحدات</label><input id="units" type="number" inputmode="decimal" min="1" step="any" placeholder="0"></div>
+
+      <div><label>🔒 سعر شراء الوحدة (ثابت)</label><input id="unitCost" type="text" readonly tabindex="-1" placeholder="يُحسب تلقائياً"></div>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- قسم البيع -->
+
+  <div class="card sec-sell">
+
+    <h2>💰 قسم البيع</h2>
+
+    <div class="grid">
+
+      <div><label>نوع ربح الوحدة</label>
+
+        <div class="seg">
+
+          <label><input type="radio" name="mtype" value="pct" checked><span>نسبة %</span></label>
+
+          <label><input type="radio" name="mtype" value="amt"><span>مبلغ</span></label>
+
+        </div>
+
+      </div>
+
+      <div><label>ربح الوحدة</label>
+
+        <div class="sfx-wrap"><input id="mVal" type="number" inputmode="decimal" min="0" step="any" placeholder="0"><span class="sfx" id="mSuffix">%</span></div>
+
+      </div>
+
+      <div><label>🔒 سعر البيع الرسمي للوحدة</label><input id="sellUnit" class="ro-green" type="text" readonly tabindex="-1" placeholder="يُحسب تلقائياً"></div>
+
+    </div>
+
+
+
+    <div class="formula" id="rFormula">سعر البيع = سعر شراء الوحدة + ربح الوحدة</div>
+
+
+
+    <div class="result">
+
+      <div><span>ربح الوحدة</span><b id="rProfitUnit">0.00</b></div>
+
+      <div><span>سعر البيع الرسمي للوحدة</span><b id="rSell">0.00</b></div>
+
+      <div><span>إجمالي سعر البيع (كل الوحدات)</span><b id="rSales">0.00</b></div>
+
+      <div><span>إجمالي ربح الصنف</span><b id="rProfit">0.00</b></div>
+
+    </div>
+
+
+
+    <div class="btns">
+
+      <button class="btn-save" id="saveBtn" onclick="saveItem()">💾 حفظ الصنف</button>
+
+      <button class="btn-add" onclick="addToCompare()">⚖️ إضافة للمقارنة</button>
+
+      <button class="btn-clear" id="cancelEdit" style="display:none" onclick="cancelEdit()">إلغاء التعديل</button>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+<!-- ===== المقارنة ===== -->
+
+<section id="page-compare" class="tab-page">
+
+  <div class="card cmp-card">
+
+    <h2>⚖️ المقارنة واختيار الأفضل</h2>
+
+    <p class="hint">أضف خيارات متعددة (موردين أو أصناف) وسيحدد التطبيق الأفضل تلقائياً حسب المعيار الذي تختاره، ثم احفظ الفائز في السجل بزر ✔</p>
+
+    <div class="grid">
+
+      <div><label>اسم الخيار / المورد</label><input id="cName" type="text" placeholder="مثال: مورد أ"></div>
+
+      <div><label>سعر الشراء الإجمالي</label><input id="cBuy" type="number" inputmode="decimal" min="0" step="any" placeholder="0"></div>
+
+      <div><label>عدد الوحدات</label><input id="cUnits" type="number" inputmode="decimal" min="1" step="any" placeholder="0"></div>
+
+      <div><label>🔒 سعر شراء الوحدة</label><input id="cUnitCost" type="text" readonly tabindex="-1"></div>
+
+      <div><label>نوع ربح الوحدة</label>
+
+        <div class="seg">
+
+          <label><input type="radio" name="cMtype" value="pct" checked><span>نسبة %</span></label>
+
+          <label><input type="radio" name="cMtype" value="amt"><span>مبلغ</span></label>
+
+        </div>
+
+      </div>
+
+      <div><label>ربح الوحدة</label>
+
+        <div class="sfx-wrap"><input id="cMVal" type="number" inputmode="decimal" min="0" step="any" placeholder="0"><span class="sfx" id="cMSuffix">%</span></div>
+
+      </div>
+
+      <div><label>🔒 سعر البيع الرسمي للوحدة</label><input id="cSellUnit" class="ro-green" type="text" readonly tabindex="-1"></div>
+
+      <div><label>معيار الاختيار</label>
+
+        <select id="criteria" onchange="renderCompare()">
+
+          <option value="profit">أعلى إجمالي ربح</option>
+
+          <option value="pUnit">أعلى ربح للوحدة</option>
+
+          <option value="margin">أعلى نسبة ربح %</option>
+
+          <option value="unit">أقل سعر شراء للوحدة</option>
+
+          <option value="roi">أعلى عائد على رأس المال %</option>
+
+        </select>
+
+      </div>
+
+    </div>
+
+    <div class="btns"><button class="btn-add" onclick="addCompareDirect()">➕ إضافة خيار</button></div>
+
+    <div class="tbl-wrap">
+
+      <table>
+
+        <thead><tr>
+
+          <th>الخيار</th><th>الشراء</th><th>الوحدات</th><th>شراء الوحدة</th><th>ربح الوحدة</th>
+
+          <th>بيع الوحدة</th><th>إجمالي البيع</th><th>إجمالي الربح</th><th>نسبة %</th><th>العائد %</th><th>إجراء</th>
+
+        </tr></thead>
+
+        <tbody id="cmpBody"></tbody>
+
+      </table>
+
+    </div>
+
+    <div id="winner"></div>
+
+    <button class="btn-clear" style="margin-top:12px" onclick="clearCompare()">مسح كل الخيارات</button>
+
+  </div>
+
+</section>
+
+
+
+<!-- ===== السجل ===== -->
+
+<section id="page-records" class="tab-page">
+
+  <div class="card">
+
+    <h2>🗂️ سجل الأصناف حسب التاريخ</h2>
+
+    <div class="filter">
+
+      <div><label>من تاريخ</label><input id="from" type="date" onchange="render()"></div>
+
+      <div><label>إلى تاريخ</label><input id="to" type="date" onchange="render()"></div>
+
+      <div><label>بحث بالاسم</label><input id="search" type="text" placeholder="اسم الصنف" oninput="render()"></div>
+
+      <button class="btn-clear" onclick="clearFilter()">إلغاء الفلتر</button>
+
+    </div>
+
+    <div class="backup">
+
+      <button class="btn-add" onclick="exportData()">📤 تصدير نسخة احتياطية</button>
+
+      <label><span class="btn-clear" style="display:inline-block;padding:10px 16px;border-radius:9px">📥 استيراد نسخة</span>
+
+        <input type="file" accept=".json,application/json" style="display:none" onchange="importData(this)"></label>
+
+      <button class="btn-del" onclick="deleteAll()">🗑️ حذف الكل</button>
+
+    </div>
+
+    <div class="tbl-wrap">
+
+      <table>
+
+        <thead><tr>
+
+          <th>#</th><th>الصنف</th><th>الشراء</th><th>الوحدات</th><th>شراء الوحدة</th>
+
+          <th>ربح الوحدة</th><th>بيع الوحدة</th><th>إجمالي البيع</th><th>إجمالي الربح</th><th>إجراء</th>
+
+        </tr></thead>
+
+        <tbody id="tbody"></tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+<!-- ===== الإجماليات ===== -->
+
+<section id="page-totals" class="tab-page">
+
+  <div class="card">
+
+    <h2>📊 إجمالي الأرباح</h2>
+
+    <div class="totals">
+
+      <div class="total-box"><span>أرباح اليوم</span><b id="tToday">0.00</b></div>
+
+      <div class="total-box"><span>أرباح الشهر</span><b id="tMonth">0.00</b></div>
+
+      <div class="total-box"><span>إجمالي الأرباح</span><b id="tAll">0.00</b></div>
+
+      <div class="total-box"><span>إجمالي المبيعات</span><b id="tSales">0.00</b></div>
+
+      <div class="total-box"><span>رأس المال</span><b id="tCapital">0.00</b></div>
+
+    </div>
+
+  </div>
+
+  <div class="card"><h2>📈 أرباح آخر 7 أيام</h2><div class="chart" id="chart"></div></div>
+
+  <div class="card"><h2>🏆 أفضل 5 أصناف ربحاً</h2><div id="topList"></div></div>
+
+</section>
+
+
+
+</main>
+
+
+
+<nav>
+
+  <button class="nav-btn active" data-tab="page-add" onclick="showTab('page-add')"><span class="ic">➕</span>إضافة</button>
+
+  <button class="nav-btn" data-tab="page-compare" onclick="showTab('page-compare')"><span class="ic">⚖️</span>مقارنة</button>
+
+  <button class="nav-btn" data-tab="page-records" onclick="showTab('page-records')"><span class="ic">🗂️</span>السجل</button>
+
+  <button class="nav-btn" data-tab="page-totals" onclick="showTab('page-totals')"><span class="ic">📊</span>الإجماليات</button>
+
+</nav>
+
+
+
+<script>
+
+const DB_KEY='hsab_items', CMP_KEY='hsab_compare';
+
+const $=id=>document.getElementById(id);
+
+const fmt=n=>Number(n||0).toFixed(2);
+
+const dstr=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+
+const today=()=>dstr(new Date());
+
+// حقول نموذج الإضافة (p='') أو المقارنة (p='c')
+
+const F=(p,n)=>$(p?p+n[0].toUpperCase()+n.slice(1):n);
+
+const mtName=p=>p?'cMtype':'mtype';
+
+const getType=p=>document.querySelector(`input[name="${mtName(p)}"]:checked`).value;
+
+const setType=(p,v)=>{document.querySelector(`input[name="${mtName(p)}"][value="${v}"]`).checked=true};
+
+
+
+// ===== قاعدة البيانات =====
+
+function loadDB(){try{return JSON.parse(localStorage.getItem(DB_KEY))||[]}catch(e){return[]}}
+
+function saveDB(d){localStorage.setItem(DB_KEY,JSON.stringify(d))}
+
+function loadCmp(){try{return JSON.parse(localStorage.getItem(CMP_KEY))||[]}catch(e){return[]}}
+
+function saveCmp(d){localStorage.setItem(CMP_KEY,JSON.stringify(d))}
+
+
+
+// ===== الحسابات =====
+
+function compute(buy,units,sell){
+
+  const unit=units>0?buy/units:0, pUnit=sell-unit, profit=pUnit*units;
+
+  return {buy,units,sell,unit,pUnit,profit,sales:sell*units,
+
+    margin:sell>0?(pUnit/sell)*100:0, roi:buy>0?(profit/buy)*100:0};
+
+}
+
+
+
+// سعر شراء الوحدة = الشراء ÷ الوحدات (ثابت)
+
+// ربح الوحدة = نسبة من سعر شراء الوحدة أو مبلغ ثابت
+
+// سعر البيع الرسمي = سعر شراء الوحدة + ربح الوحدة
+
+function readForm(p){
+
+  const buy=+F(p,'buy').value||0, units=+F(p,'units').value||0;
+
+  const unit=units>0?buy/units:0;
+
+  const mType=getType(p), mVal=+F(p,'mVal').value||0;
+
+  const add=mType==='pct'?unit*mVal/100:mVal;
+
+  const sell=unit>0?unit+add:0;
+
+  F(p,'unitCost').value=unit?fmt(unit):'';
+
+  F(p,'sellUnit').value=unit?fmt(sell):'';
+
+  F(p,'mSuffix').textContent=mType==='pct'?'%':'مبلغ';
+
+  return {...compute(buy,units,sell),mType,mVal};
+
+}
+
+function bindForm(p,cb){
+
+  ['buy','units','mVal'].forEach(n=>F(p,n).addEventListener('input',cb));
+
+  document.querySelectorAll(`input[name="${mtName(p)}"]`).forEach(r=>r.addEventListener('change',cb));
+
+}
+
+const cls=v=>v>0.0001?'profit-pos':v<-0.0001?'profit-neg':'';
+
+const mLabel=i=>i.mType==='pct'?` <small>(${fmt(i.mVal)}%)</small>`:'';
+
+
+
+function calc(){
+
+  const c=readForm('');
+
+  $('rProfitUnit').textContent=fmt(c.pUnit);
+
+  $('rSell').textContent=fmt(c.sell);
+
+  $('rSales').textContent=fmt(c.sales);
+
+  $('rProfit').textContent=fmt(c.profit);
+
+  $('rProfitUnit').className=$('rProfit').className=cls(c.profit);
+
+  $('rFormula').innerHTML=c.unit
+
+    ? `سعر البيع = <b>${fmt(c.unit)}</b> + <b>${fmt(c.pUnit)}</b> = <b>${fmt(c.sell)}</b> &nbsp;|&nbsp; الإجمالي = <b>${fmt(c.sell)}</b> × <b>${c.units}</b> = <b>${fmt(c.sales)}</b>`
+
+    : 'سعر البيع = سعر شراء الوحدة + ربح الوحدة';
+
+  return c;
+
+}
+
+bindForm('',calc);
+
+bindForm('c',()=>readForm('c'));
+
+
+
+// ===== التبويبات =====
+
+function showTab(id){
+
+  document.querySelectorAll('.tab-page').forEach(p=>p.classList.remove('active'));
+
+  $(id).classList.add('active');
+
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));
+
+  window.scrollTo(0,0);
+
+}
+
+
+
+// ===== حفظ / تعديل =====
+
+let editId=null;
+
+function resetForm(){
+
+  $('name').value=$('buy').value=$('units').value=$('mVal').value='';
+
+  editId=null; $('saveBtn').textContent='💾 حفظ الصنف'; $('cancelEdit').style.display='none';
+
+  calc();
+
+}
+
+function saveItem(){
+
+  const name=$('name').value.trim(), c=calc();
+
+  if(!name)return alert('أدخل اسم الصنف');
+
+  if(c.buy<=0||c.units<=0)return alert('أدخل سعر الشراء وعدد الوحدات بشكل صحيح');
+
+  const db=loadDB(), rec={name,date:$('date').value||today(),...c};
+
+  const ix=editId?db.findIndex(i=>i.id===editId):-1;
+
+  if(ix>-1) db[ix]={...db[ix],...rec}; else db.push({id:Date.now(),...rec});
+
+  saveDB(db); resetForm(); renderAll(); showTab('page-records');
+
+}
+
+function editItem(id){
+
+  const it=loadDB().find(i=>i.id===id); if(!it)return;
+
+  editId=id;
+
+  $('name').value=it.name; $('buy').value=it.buy; $('units').value=it.units; $('date').value=it.date;
+
+  if(it.mType){ setType('',it.mType); $('mVal').value=it.mVal; }
+
+  else { setType('','amt'); $('mVal').value=fmt(it.sell-it.unit); } // سجلات قديمة
+
+  calc(); showTab('page-add');
+
+  $('saveBtn').textContent='💾 تحديث الصنف'; $('cancelEdit').style.display='inline-block';
+
+}
+
+function cancelEdit(){resetForm()}
+
+function deleteItem(id){if(!confirm('حذف هذا الصنف؟'))return;saveDB(loadDB().filter(i=>i.id!==id));renderAll()}
+
+function deleteAll(){if(!confirm('سيتم حذف جميع السجلات نهائياً. متابعة؟'))return;saveDB([]);renderAll()}
+
+function clearFilter(){$('from').value=$('to').value=$('search').value='';render()}
+
+
+
+// ===== النسخ الاحتياطي =====
+
+function exportData(){
+
+  const data={items:loadDB(),compare:loadCmp(),exported:new Date().toLocaleString('ar')};
+
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+
+  const a=document.createElement('a');
+
+  a.href=URL.createObjectURL(blob); a.download=`hsab-backup-${today()}.json`;
+
+  a.click(); URL.revokeObjectURL(a.href);
+
+}
+
+function importData(inp){
+
+  const f=inp.files[0]; if(!f)return;
+
+  const r=new FileReader();
+
+  r.onload=()=>{
+
+    try{
+
+      const d=JSON.parse(r.result);
+
+      if(confirm('سيتم استبدال البيانات الحالية بالنسخة المستوردة. متابعة؟')){
+
+        saveDB(d.items||[]); saveCmp(d.compare||[]); renderAll();
+
+        alert('تم استيراد البيانات بنجاح ✅');
+
+      }
+
+    }catch(e){alert('الملف غير صالح')}
+
+    inp.value='';
+
+  };
+
+  r.readAsText(f);
+
+}
+
+
+
+// ===== المقارنة =====
+
+function pushCompare(name,c){
+
+  if(!name){alert('أدخل اسم الخيار');return false}
+
+  if(c.buy<=0||c.units<=0){alert('أدخل سعر الشراء وعدد الوحدات بشكل صحيح');return false}
+
+  const list=loadCmp(); list.push({id:Date.now(),name,...c});
+
+  saveCmp(list); renderCompare(); return true;
+
+}
+
+function addToCompare(){ if(pushCompare($('name').value.trim(),calc())) alert('✅ أُضيف إلى المقارنة'); }
+
+function addCompareDirect(){
+
+  if(pushCompare($('cName').value.trim(),readForm('c'))){
+
+    $('cName').value=$('cBuy').value=$('cUnits').value=$('cMVal').value=''; readForm('c');
+
+  }
+
+}
+
+function removeCompare(id){saveCmp(loadCmp().filter(i=>i.id!==id));renderCompare()}
+
+function clearCompare(){if(!confirm('مسح جميع خيارات المقارنة؟'))return;saveCmp([]);renderCompare()}
+
+function pickOption(id){
+
+  const o=loadCmp().find(i=>i.id===id); if(!o)return;
+
+  const {id:_,...rest}=o, db=loadDB();
+
+  db.push({id:Date.now(),date:today(),...rest});
+
+  saveDB(db); renderAll(); showTab('page-records');
+
+  alert(`✅ تم حفظ "${o.name}" في السجل`);
+
+}
+
+const CRITERIA={
+
+  profit:{label:'إجمالي الربح',best:'max'}, pUnit:{label:'ربح الوحدة',best:'max'},
+
+  margin:{label:'نسبة الربح %',best:'max'}, unit:{label:'سعر شراء الوحدة',best:'min'},
+
+  roi:{label:'العائد %',best:'max'}
+
+};
+
+function renderCompare(){
+
+  const list=loadCmp(), tb=$('cmpBody'), crit=$('criteria').value;
+
+  tb.innerHTML=''; $('winner').innerHTML='';
+
+  if(!list.length){tb.innerHTML='<tr><td colspan="11" class="empty">لم تُضف خيارات بعد — أضف خيارين على الأقل للمقارنة</td></tr>';return}
+
+  const bestOf={};
+
+  for(const k in CRITERIA){
+
+    const vals=list.map(i=>i[k]);
+
+    bestOf[k]=CRITERIA[k].best==='max'?Math.max(...vals):Math.min(...vals);
+
+  }
+
+  const winner=list.find(i=>i[crit]===bestOf[crit]), many=list.length>1;
+
+  list.forEach(i=>{
+
+    const mark=k=>many&&i[k]===bestOf[k]?'best':'';
+
+    const star=k=>mark(k)?'<span class="bdg">الأفضل</span>':'';
+
+    const sales=i.sales??i.sell*i.units;
+
+    tb.innerHTML+=`<tr class="${many&&i.id===winner.id?'best-row':''}">
+
+      <td>${many&&i.id===winner.id?'🏆 ':''}${i.name}</td>
+
+      <td>${fmt(i.buy)}</td><td>${i.units}</td>
+
+      <td class="${mark('unit')}">${fmt(i.unit)}${star('unit')}</td>
+
+      <td class="${mark('pUnit')}">${fmt(i.pUnit)}${mLabel(i)}${star('pUnit')}</td>
+
+      <td>${fmt(i.sell)}</td><td>${fmt(sales)}</td>
+
+      <td class="${mark('profit')}">${fmt(i.profit)}${star('profit')}</td>
+
+      <td class="${mark('margin')}">${fmt(i.margin)}%${star('margin')}</td>
+
+      <td class="${mark('roi')}">${fmt(i.roi)}%${star('roi')}</td>
+
+      <td><button class="btn-pick" onclick="pickOption(${i.id})">✔</button>
+
+          <button class="btn-del" onclick="removeCompare(${i.id})">🗑</button></td></tr>`;
+
+  });
+
+  if(many){
+
+    $('winner').innerHTML=`<div class="winner">🏆 الخيار الأفضل حسب «${CRITERIA[crit].label}»:
+
+      <b>${winner.name}</b>
+
+      <small>شراء الوحدة ${fmt(winner.unit)} • بيع الوحدة ${fmt(winner.sell)} • ربح الوحدة ${fmt(winner.pUnit)} • إجمالي الربح ${fmt(winner.profit)} • العائد ${fmt(winner.roi)}%</small></div>`;
+
+  }
+
+}
+
+
+
+// ===== السجل =====
+
+function render(){
+
+  const db=loadDB(), from=$('from').value, to=$('to').value, q=$('search').value.trim();
+
+  const list=db.filter(i=>(!from||i.date>=from)&&(!to||i.date<=to)&&(!q||i.name.includes(q)))
+
+               .sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);
+
+  const tb=$('tbody'); tb.innerHTML='';
+
+  if(!list.length){tb.innerHTML='<tr><td colspan="10" class="empty">لا توجد سجلات</td></tr>';return}
+
+  let lastDate=null,n=0;
+
+  list.forEach(i=>{
+
+    if(i.date!==lastDate){
+
+      lastDate=i.date;
+
+      const day=list.filter(x=>x.date===i.date);
+
+      const dp=day.reduce((s,x)=>s+x.profit,0), ds=day.reduce((s,x)=>s+x.sell*x.units,0);
+
+      tb.innerHTML+=`<tr class="date-group"><td colspan="10">📅 ${i.date} — المبيعات: ${fmt(ds)} — الربح: ${fmt(dp)}</td></tr>`;
+
+    }
+
+    const c=cls(i.profit);
+
+    tb.innerHTML+=`<tr>
+
+      <td>${++n}</td><td>${i.name}</td><td>${fmt(i.buy)}</td><td>${i.units}</td>
+
+      <td>${fmt(i.unit)}</td>
+
+      <td class="${c}">${fmt(i.pUnit)}${mLabel(i)}</td>
+
+      <td>${fmt(i.sell)}</td><td>${fmt(i.sell*i.units)}</td>
+
+      <td class="${c}"><b>${fmt(i.profit)}</b></td>
+
+      <td><button class="btn-edit" onclick="editItem(${i.id})">✏️</button>
+
+          <button class="btn-del" onclick="deleteItem(${i.id})">🗑</button></td></tr>`;
+
+  });
+
+}
+
+
+
+// ===== الإجماليات =====
+
+function renderTotals(){
+
+  const db=loadDB(), t=today(), m=t.slice(0,7), sum=(a,f)=>a.reduce((s,i)=>s+f(i),0);
+
+  $('tToday').textContent=fmt(sum(db.filter(i=>i.date===t),i=>i.profit));
+
+  $('tMonth').textContent=fmt(sum(db.filter(i=>i.date.startsWith(m)),i=>i.profit));
+
+  $('tAll').textContent=fmt(sum(db,i=>i.profit));
+
+  $('tSales').textContent=fmt(sum(db,i=>i.sell*i.units));
+
+  $('tCapital').textContent=fmt(sum(db,i=>i.buy));
+
+  const days=[...Array(7)].map((_,k)=>{
+
+    const d=new Date(); d.setDate(d.getDate()-6+k); const ds=dstr(d);
+
+    return {label:`${d.getDate()}/${d.getMonth()+1}`,profit:sum(db.filter(i=>i.date===ds),i=>i.profit)};
+
+  });
+
+  const max=Math.max(...days.map(d=>Math.abs(d.profit)),1);
+
+  $('chart').innerHTML=days.map(d=>`
+
+    <div class="bar-col">
+
+      <div class="bar-val">${d.profit?fmt(d.profit):''}</div>
+
+      <div class="bar ${d.profit<0?'neg':''}" style="height:${Math.max(Math.abs(d.profit)/max*100,2)}%"></div>
+
+      <div class="bar-lbl">${d.label}</div>
+
+    </div>`).join('');
+
+  const top=[...db].sort((a,b)=>b.profit-a.profit).slice(0,5);
+
+  $('topList').innerHTML=top.length?top.map((i,k)=>`
+
+    <div class="top-item"><span>${['🥇','🥈','🥉','4️⃣','5️⃣'][k]} ${i.name}</span>
+
+    <b class="${i.profit>=0?'profit-pos':'profit-neg'}">${fmt(i.profit)}</b></div>`).join('')
+
+    :'<div class="empty">لا توجد بيانات بعد</div>';
+
+}
+
+function renderAll(){render();renderTotals();renderCompare()}
+
+
+
+// ===== PWA =====
+
+if('serviceWorker' in navigator){
+
+  window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+
+}
+
+let deferredPrompt=null;
+
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;$('installBtn').style.display='inline-block'});
+
+$('installBtn').addEventListener('click',async()=>{
+
+  if(!deferredPrompt)return alert('لتثبيت التطبيق: افتح قائمة المتصفح ⋮ واختر «تثبيت التطبيق»');
+
+  deferredPrompt.prompt(); await deferredPrompt.userChoice;
+
+  deferredPrompt=null; $('installBtn').style.display='none';
+
+});
+
+window.addEventListener('appinstalled',()=>{$('installBtn').style.display='none'});
+
+const updateNet=()=>{
+
+  $('netBadge').textContent=navigator.onLine?'متصل':'غير متصل';
+
+  document.body.classList.toggle('offline',!navigator.onLine);
+
+};
+
+addEventListener('online',updateNet); addEventListener('offline',updateNet);
+
+
+
+$('date').value=today();
+
+updateNet(); calc(); readForm('c'); renderAll();
+
+</script>
+
+</body>
+
+</html>
