@@ -1,10 +1,8 @@
 package com.hsabsaber.app.ui.theme
 
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Typography
-import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -67,12 +65,6 @@ private val LightColors = lightColorScheme(
     onError = Color.White
 )
 
-private val DarkColors = darkColorScheme(
-    primary = Blue,
-    secondary = Green,
-    error = Red
-)
-
 /** تنسيق نصوص موحّد بأحجام متناسقة */
 private val AppTypography: Typography = run {
     fun base(size: Int, weight: FontWeight, line: Int = size * 3 / 2) = TextStyle(
@@ -102,9 +94,10 @@ private val AppTypography: Typography = run {
 
 @Composable
 fun HsabsaberTheme(content: @Composable () -> Unit) {
-    val colors = if (isSystemInDarkTheme()) DarkColors else LightColors
+    // التطبيق مصمَّم للوضع الفاتح فقط (بطاقات بيضاء + رؤوس ملوّنة بنص أبيض) —
+    // نتجاهل وضع النظام الداكن حتى لا يصبح نص المدخلات أبيض فوق البطاقة البيضاء
     MaterialTheme(
-        colorScheme = colors,
+        colorScheme = LightColors,
         typography = AppTypography
     ) {
         CompositionLocalProvider(
